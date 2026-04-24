@@ -1,0 +1,25 @@
+# Attiva mod_rewrite
+RewriteEngine On
+
+# Base path del progetto
+RewriteBase /Hotel/
+
+# Protezione file sensibili
+<FilesMatch "\.(env|ini|log|sh|sql)$">
+    Require all denied
+</FilesMatch>
+
+# Blocca accesso diretto a cartelle sensibili
+RewriteRule ^config/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^pages/ - [F,L]
+
+# Se file o cartella esiste, accesso diretto
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Routing pulito
+RewriteRule ^([a-zA-Z0-9_-]+)$ index.php?page=$1 [QSA,L]
+
+# Root del progetto, login
+RewriteRule ^$ index.php?page=sezioneAccess [L]
